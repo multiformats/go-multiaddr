@@ -125,6 +125,9 @@ func (fs *Filters) AddrBlocked(a Multiaddr) (deny bool) {
 }
 
 func (fs *Filters) ActionForFilter(ipnet net.IPNet) (action Action, ok bool) {
+	fs.mu.RLock()
+	defer fs.mu.RUnlock()
+
 	if _, f := fs.find(ipnet); f != nil {
 		return f.action, true
 	}
